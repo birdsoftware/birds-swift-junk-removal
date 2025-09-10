@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Brand Colors for Bird's Swift Junk Removal */
+  --brand-green: #0F5132;
+  --brand-yellow: #FFD166;
+  --brand-gray: #F5F5F5;
+  --brand-charcoal: #222222;
+  
+  /* Updated theme colors using brand palette */
+  --background: #FFFFFF;
+  --foreground: var(--brand-charcoal);
+  --card: #FFFFFF;
+  --card-foreground: var(--brand-charcoal);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--brand-charcoal);
+  --primary: var(--brand-green);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--brand-gray);
+  --secondary-foreground: var(--brand-charcoal);
+  --muted: var(--brand-gray);
+  --muted-foreground: #666666;
+  --accent: var(--brand-yellow);
+  --accent-foreground: var(--brand-charcoal);
+  --destructive: #dc2626;
+  --border: #e5e7eb;
+  --input: #f3f4f6;
+  --ring: var(--brand-green);
+  --chart-1: var(--brand-green);
+  --chart-2: var(--brand-yellow);
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[var(--brand-green)] hover:bg-[#0a3d26] text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .btn-accent {
+    @apply bg-[var(--brand-yellow)] hover:bg-[#ffcc4d] text-[var(--brand-charcoal)] font-semibold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .section-padding {
+    @apply py-16 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .hero-gradient {
+    background: linear-gradient(135deg, var(--brand-green) 0%, #0a3d26 100%);
+  }
+  
+  .service-card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 hover:border-[var(--brand-green)]/20 transform hover:-translate-y-1;
+  }
+  
+  .trust-badge {
+    @apply bg-[var(--brand-gray)] rounded-lg p-4 text-center border border-gray-200 hover:border-[var(--brand-green)]/30 transition-colors duration-200;
+  }
+  
+  .testimonial-card {
+    @apply bg-white rounded-xl shadow-md p-6 border-l-4 border-[var(--brand-yellow)];
+  }
+  
+  .process-step {
+    @apply text-center p-6 rounded-xl bg-gradient-to-br from-white to-[var(--brand-gray)] shadow-md;
+  }
+  
+  .cta-section {
+    @apply bg-gradient-to-r from-[var(--brand-green)] to-[#0a3d26] text-white;
+  }
+}
+
+@layer utilities {
+  .text-brand-green {
+    color: var(--brand-green);
+  }
+  
+  .text-brand-yellow {
+    color: var(--brand-yellow);
+  }
+  
+  .text-brand-charcoal {
+    color: var(--brand-charcoal);
+  }
+  
+  .bg-brand-green {
+    background-color: var(--brand-green);
+  }
+  
+  .bg-brand-yellow {
+    background-color: var(--brand-yellow);
+  }
+  
+  .bg-brand-gray {
+    background-color: var(--brand-gray);
+  }
+  
+  .border-brand-green {
+    border-color: var(--brand-green);
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0a3d26;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 2px;
+}
